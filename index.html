@@ -70,13 +70,14 @@ let cur='all';
 function render(){let box=document.getElementById('products');box.innerHTML='';PRODUCTS.filter(p=>cur==='all'||p.cat===cur).forEach(p=>{box.innerHTML+=`<div class="card"><div class="img-wrap"><img src="${p.img}" alt="${p.name}"></div><div class="card-body"><span class="badge ${p.cat==='eco'?'eco':p.cat==='watch'?'watch':'shoe'}">${p.catName}</span><h3>${p.name}</h3><p class="desc">${p.desc}</p><div class="stars">${p.stars} • ${p.sold}</div><div><span class="price">${p.price} MAD</span> <span class="old">${p.old} MAD</span></div><a class="buy" href="${p.link}" target="_blank">اشتري من AliExpress ↗</a></div></div>`;});}
 function filter(t,btn){cur=t;document.querySelectorAll('.filters button').forEach(b=>b.classList.remove('active'));btn.classList.add('active');render();}
 render();
-document.addEventListener('click', function(e){
-  let btn = e.target.closest('a, button');
-  if(btn){
+document.addEventListener('click', function(e) {
+  const btn = e.target.closest('a[href*="aliexpress"], a[href*="s.click"]');
+  if (btn) {
     gtag('event', 'button_click', {
-      'button_text': btn.innerText.trim().slice(0,50),
-      'button_link': btn.href || 'no_link'
+      'event_label': btn.href,
+      'product_name': btn.closest('.product-card')?.querySelector('h3')?.innerText || 'product'
     });
+    console.log('Click tracked!');
   }
 });
 </script>
