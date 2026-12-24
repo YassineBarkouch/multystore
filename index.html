@@ -71,13 +71,12 @@ function render(){let box=document.getElementById('products');box.innerHTML='';P
 function filter(t,btn){cur=t;document.querySelectorAll('.filters button').forEach(b=>b.classList.remove('active'));btn.classList.add('active');render();}
 render();
 document.addEventListener('click', function(e) {
-  const btn = e.target.closest('a[href*="aliexpress"], a[href*="s.click"]');
+  const btn = e.target.closest('a.buy');
   if (btn) {
     gtag('event', 'button_click', {
-      'event_label': btn.href,
-      'product_name': btn.closest('.product-card')?.querySelector('h3')?.innerText || 'product'
+      event_label: btn.closest('.card')?.querySelector('h3')?.innerText || 'product'
     });
-    console.log('Click tracked!');
+    alert('button_click tsifat!');
   }
 });
 </script>
