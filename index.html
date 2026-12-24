@@ -43,6 +43,14 @@ header{padding:10px 14px}
 .filters button{white-space:nowrap;padding:9px 16px;font-size:13px}
 .card .img-wrap{height:150px}
 .buy{padding:11px;font-size:14px}
+  .hero p{display:none}
+.badges{display:none}
+.card .img-wrap{height:130px}
+.card-body{gap:4px;padding:10px}
+.card-body h3{font-size:13px;min-height:32px}
+.desc{display:none}
+.price{font-size:19px}
+.buy{font-size:13px;padding:10px 6px;white-space:nowrap}
 </style></head><body>
 <header><b>MULTY<span>STORE</span></b><a href="#products">🛒 تسوق دابا</a></header>
 <div class="hero"><div class="from">🔥 ابتداءً من 70 درهم فقط</div><h1>أحسن المنتجات<br><span>بأحسن ثمن فالمغرب</span></h1><p>Écouteurs • Smart Watch • Sneakers<br>توصيل للمغرب عبر AliExpress 🇲🇦</p><div class="badges"><span>✅ منتجات مجربة</span><span>🚚 شحن للمغرب</span><span>⭐ تقييم عالي</span></div></div>
@@ -65,7 +73,7 @@ const PRODUCTS=[
 {cat:"shoe",catName:"👟 Sneakers",name:"HOBIBEAR Unisex - Best Seller",desc:"Unisex, confortable, style casual, qualité premium.",price:662,old:890,sold:"223 sold",stars:"⭐ 5.0",img:"images/hobibear.jpg",link:"https://s.click.aliexpress.com/e/_c3jvb6X3"},
 ];
 let cur='all';
-function render(){let box=document.getElementById('products');box.innerHTML='';PRODUCTS.filter(p=>cur==='all'||p.cat===cur).forEach(p=>{box.innerHTML+=`<div class="card"><div class="img-wrap"><img loading="lazy" src="${p.img}" alt="${p.name}"></div><div class="card-body"><span class="badge">${p.catName}</span><h3>${p.name}</h3><p class="desc">${p.desc}</p><div class="stars">${p.stars} • ${p.sold}</div><div><span class="price">${p.price} MAD</span> <span class="old">${p.old} MAD</span></div><a class="buy" href="${p.link}" target="_blank">اشتري من AliExpress ↗</a></div></div>`;});}
+function render(){let box=document.getElementById('products');box.innerHTML='';PRODUCTS.filter(p=>cur==='all'||p.cat===cur).forEach(p=>{box.innerHTML+=`<div class="card"><div class="img-wrap"><img loading="lazy" src="${p.img}" alt="${p.name}"></div><div class="card-body"><span class="badge">${p.catName}</span><h3>${p.name}</h3><p class="desc">${p.desc}</p><div class="stars">${p.stars} • ${p.sold}</div><div dir="ltr"><span class="price">${p.price} MAD</span> <span class="old">${p.old}</span></div><a class="buy" href="${p.link}" target="_blank">اشتري من AliExpress ↗</a></div></div>`;});}
 function filter(t,btn){cur=t;document.querySelectorAll('.filters button').forEach(b=>b.classList.remove('active'));btn.classList.add('active');render();}
 render();
 document.addEventListener('click',function(e){const btn=e.target.closest('a.buy');if(btn){gtag('event','button_click',{event_label:btn.closest('.card')?.querySelector('h3')?.innerText||'product'});}});
